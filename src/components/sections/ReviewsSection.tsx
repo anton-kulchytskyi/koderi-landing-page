@@ -12,6 +12,7 @@ const ReviewsSection = ({ locale }: ReviewsSectionProps) => {
   return (
     <section className="py-8 lg:py-12 2xl:py-20">
       <EmblaCarousel
+        section
         title={getTranslations(locale).reviews.title}
         autoplay
         autoplayDelay={4000}

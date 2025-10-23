@@ -1,6 +1,11 @@
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import { Space_Grotesk, Inter } from 'next/font/google';
+import {
+  Space_Grotesk,
+  Inter,
+  // Noto_Sans,
+  // JetBrains_Mono,
+} from 'next/font/google';
 import { Locale, getTranslations } from '@/lib/getTranslations';
 import { Footer, Header } from '@/components/layout';
 
@@ -19,6 +24,19 @@ const inter = Inter({
   display: 'swap',
   variable: '--font-inter',
 });
+
+// Шрифт з кращою підтримкою кирилиці
+// const notoSans = Noto_Sans({
+//   subsets: ['latin', 'cyrillic', 'latin-ext', 'cyrillic-ext'],
+//   display: 'swap',
+//   variable: '--font-noto-sans',
+// });
+
+// const jetBrains = JetBrains_Mono({
+//   subsets: ['latin', 'cyrillic', 'latin-ext', 'cyrillic-ext'],
+//   display: 'swap',
+//   variable: '--font-noto-sans',
+// });
 
 export async function generateMetadata({
   params,
@@ -83,6 +101,8 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body
+        // className={`${inter.className} ${jetBrains.variable} ${notoSans.variable} ${spaceGrotesk.variable} ${inter.variable}`}
+        // className={`${inter.className} ${notoSans.variable} ${spaceGrotesk.variable} ${inter.variable}`}
         className={`${inter.className} ${spaceGrotesk.variable} ${inter.variable}`}
       >
         <Header locale={locale} />

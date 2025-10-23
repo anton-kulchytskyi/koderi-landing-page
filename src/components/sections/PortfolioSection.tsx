@@ -16,6 +16,7 @@ const PortfolioSection = ({ locale }: PortfolioSectionProps) => {
       className="py-8 lg:py-12 2xl:py-20 bg-[var(--grey-100)]"
     >
       <EmblaCarousel
+        section
         title={getTranslations(locale).portfolio.title}
         titleColor="text-[var(--white)]"
       >

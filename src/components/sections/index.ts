@@ -6,4 +6,6 @@ export { default as PortfolioSection } from './PortfolioSection';
 export { default as TechnologiesSection } from './TechnologiesSection';
 export { default as ReviewsSection } from './ReviewsSection';
 export { default as AboutSection } from './AboutSection';
+export { default as AboutSectionWithCarousel } from './AboutSectionWithCarousel';
 export { default as FormSection } from './FormSection';
+export { default as HorizontalGallery } from './HorizontalGallery';
