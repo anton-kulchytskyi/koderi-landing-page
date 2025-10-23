@@ -31,7 +31,7 @@ const AboutSection = ({ locale }: AboutSectionProps) => {
 
         <h3 className="text-[var(--white)] my-4">{t.about.subtitle}</h3>
 
-        {/* Сітка сервісів */}
+        {/* Сітка фото */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {t.about.team.map((member, index) => (
             <div
@@ -47,7 +47,7 @@ const AboutSection = ({ locale }: AboutSectionProps) => {
                   className="object-cover rounded-t-lg pb-[200px]"
                 />
                 <div
-                  className="absolute bottom-[200px] left-0 right-0 p-4 flex items-center"
+                  className="absolute bottom-[200px] left-0 right-0 p-4 flex items-center justify-center"
                   style={{ backgroundColor: 'rgba(255, 255, 255, 0.60)' }}
                 >
                   <h3>{member.name}</h3>

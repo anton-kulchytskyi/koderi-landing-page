@@ -2,6 +2,7 @@
 
 @theme {
   --font-space-grotesk: var(--font-space-grotesk);
+  --font-manrope: var(--font-manrope);
   --font-inter: var(--font-inter);
 }
 
@@ -30,7 +31,7 @@
     h4,
     h5,
     h6 {
-      font-family: var(--font-space-grotesk);
+      font-family: var(--font-manrope);
     }
   }
 

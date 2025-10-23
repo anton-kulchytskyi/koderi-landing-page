@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import { Space_Grotesk, Inter } from 'next/font/google';
+// import { Space_Grotesk, Inter, Manrope } from 'next/font/google';
+import { Inter, Manrope } from 'next/font/google';
 import { Locale, getTranslations } from '@/lib/getTranslations';
 import { Footer, Header } from '@/components/layout';
 
@@ -8,10 +9,16 @@ export async function generateStaticParams() {
   return [{ locale: 'uk' }, { locale: 'en' }];
 }
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin', 'latin-ext'],
+// const spaceGrotesk = Space_Grotesk({
+//   subsets: ['latin', 'latin-ext'],
+//   display: 'swap',
+//   variable: '--font-space-grotesk',
+// });
+
+const manrope = Manrope({
+  subsets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext'],
   display: 'swap',
-  variable: '--font-space-grotesk',
+  variable: '--font-manrope',
 });
 
 const inter = Inter({
@@ -83,7 +90,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${inter.className} ${spaceGrotesk.variable} ${inter.variable}`}
+        className={`${inter.className} ${manrope.variable} ${inter.variable}`}
       >
         <Header locale={locale} />
         {children}

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Button, EmblaCarousel } from '../common';
 import { UpArrowIcon } from '../icons';
 import { portfolioSlidesData as slides } from '@/content/portfolioSlidesData';
+import Link from 'next/link';
 
 interface PortfolioSectionProps {
   locale: Locale;
@@ -24,7 +25,10 @@ const PortfolioSection = ({ locale }: PortfolioSectionProps) => {
             key={i}
             className="min-w-full flex-[0_0_100%] md:min-w-1/2 md:flex-[0_0_50%] 2xl:min-w-1/3 2xl:flex-[0_0_33.333%] px-4"
           >
-            <div className="rounded-2xl overflow-hidden relative w-full h-[350px] lg:h-[540px]">
+            <Link
+              href={`/${locale}${slide.slug}`}
+              className="block rounded-2xl overflow-hidden relative w-full h-[350px] lg:h-[540px]"
+            >
               <Image
                 src={slide.src}
                 alt={slide.title[locale]}
@@ -38,11 +42,7 @@ const PortfolioSection = ({ locale }: PortfolioSectionProps) => {
                   <h4 className="text-white mb-4">{slide.title[locale]}</h4>
                   <p className="text-white mb-4">{slide.subtitle[locale]}</p>
                   {/* CTA-кнопка */}
-                  <Button
-                    as="link"
-                    href={`/${locale}${slide.slug}`}
-                    className="bg-[var(--secondary)] text-white px-6 py-3 rounded-xl shadow-lg hover:opacity-90 transition"
-                  >
+                  <Button className="bg-[var(--secondary)] text-white px-6 py-3 rounded-xl shadow-lg hover:opacity-90 transition">
                     {slide.cta?.[locale]}
                   </Button>
                 </div>
@@ -60,16 +60,12 @@ const PortfolioSection = ({ locale }: PortfolioSectionProps) => {
                   </div>
 
                   {/* Кнопка справа */}
-                  <Button
-                    as="link"
-                    href={`/${locale}${slide.slug}`}
-                    className="ml-auto"
-                  >
+                  <Button className="ml-auto">
                     <UpArrowIcon />
                   </Button>
                 </div>
               )}
-            </div>
+            </Link>
           </div>
         ))}
       </EmblaCarousel>

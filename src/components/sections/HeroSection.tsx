@@ -21,10 +21,9 @@ const HeroSection = ({ locale }: HeroSectionProps) => {
 
   useGSAP(
     () => {
-      const split = SplitText.create('h1', { type: 'chars' });
+      const split = SplitText.create('h1', { type: 'words' });
 
-      gsap.from(split.chars, {
-        // <- selector text, scoped to this component!
+      gsap.from(split.words, {
         opacity: 0,
         y: 100,
         ease: 'back',
