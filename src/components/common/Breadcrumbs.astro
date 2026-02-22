@@ -1,0 +1,18 @@
+---
+import Home from '@/components/icons/ui/Home.astro';
+
+interface Props {
+  projectName: string;
+  locale: string;
+}
+
+const { projectName, locale } = Astro.props;
+---
+
+<nav class="flex items-center gap-2 text-gray-400 text-sm py-4">
+  <a href={`/${locale}`} class="flex items-center hover:text-gray-600 transition-colors">
+    <Home />
+  </a>
+  <span class="text-gray-400">›</span>
+  <span class="text-gray-600 font-medium">{projectName}</span>
+</nav>

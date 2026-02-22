@@ -1,0 +1,101 @@
+---
+import { getTranslations } from '@/lib/getTranslations';
+import type { Locale } from '@/lib/getTranslations';
+import Close from '@/components/icons/ui/Close.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<div
+  id="status-modal"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+  aria-hidden="true"
+>
+  <div class="relative w-full max-w-[640px] min-h-[400px] bg-white rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-xl mx-4">
+    <!-- Close -->
+    <div class="absolute top-4 right-4">
+      <button
+        id="modal-close-btn"
+        class="w-12 h-12 rounded-lg shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] outline outline-offset-[-1px] outline-[var(--secondary)] flex justify-center items-center"
+      >
+        <Close fill="#2a2a2d" />
+      </button>
+    </div>
+
+    <!-- Icon -->
+    <div class="w-14 h-14 flex items-center justify-center mb-4">
+      <img id="modal-icon" src="" alt="status icon" width="44" height="44" class="rounded-full" />
+    </div>
+
+    <!-- Success -->
+    <div id="modal-success" class="hidden flex-col items-center">
+      <h3 class="mb-2">{t.form.success.title}</h3>
+      <p class="text-[var(--grey-100)] mb-8 max-w-md">{t.form.success.message}</p>
+      <button
+        data-close-modal
+        class="bg-[linear-gradient(135deg,#7F00FF_0.84%,#24C0F4_100%)] rounded-lg px-8 py-3 w-full text-white font-medium shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-[0px_6px_8px_0px_rgba(0,0,0,0.40)] transition-all duration-300 cursor-pointer"
+      >
+        {t.form.success.cta}
+      </button>
+    </div>
+
+    <!-- Error -->
+    <div id="modal-error" class="hidden flex-col items-center">
+      <h3 class="mb-2">{t.form.error.title}</h3>
+      <p class="text-[var(--grey-100)] mb-8 max-w-md">{t.form.error.message}</p>
+      <button
+        data-close-modal
+        class="bg-[linear-gradient(135deg,#7F00FF_0.84%,#24C0F4_100%)] rounded-lg px-8 py-3 w-full text-white font-medium shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] hover:shadow-[0px_6px_8px_0px_rgba(0,0,0,0.40)] transition-all duration-300 cursor-pointer"
+      >
+        {t.form.error.cta}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('status-modal')!;
+  const closeBtn = document.getElementById('modal-close-btn');
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.querySelectorAll('[data-close-modal]').forEach((btn) =>
+    btn.addEventListener('click', closeModal)
+  );
+
+  // Глобальна функція яку викликає FormSection
+  (window as any).openStatusModal = (type: 'success' | 'error') => {
+    const icon = document.getElementById('modal-icon') as HTMLImageElement;
+    const successEl = document.getElementById('modal-success')!;
+    const errorEl = document.getElementById('modal-error')!;
+
+    if (type === 'success') {
+      icon.src = '/modal-success-icon.svg';
+      successEl.classList.remove('hidden');
+      successEl.classList.add('flex');
+      errorEl.classList.add('hidden');
+      errorEl.classList.remove('flex');
+    } else {
+      icon.src = '/modal-error-icon.svg';
+      errorEl.classList.remove('hidden');
+      errorEl.classList.add('flex');
+      successEl.classList.add('hidden');
+      successEl.classList.remove('flex');
+    }
+
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden', 'false');
+  };
+</script>

@@ -1,0 +1,44 @@
+---
+import { getTranslations } from '@/lib/getTranslations';
+import type { Locale } from '@/lib/getTranslations';
+import Button from '@/components/common/Button.astro';
+import Instagram from '@/components/icons/social/Instagram.astro';
+import Telegram from '@/components/icons/social/Telegram.astro';
+import WhatsApp from '@/components/icons/social/WhatsApp.astro';
+
+interface Props {
+  locale: Locale;
+  alignClass?: string;
+}
+
+const { locale, alignClass = '' } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<div class={`flex flex-col space-y-3 text-sm ${alignClass}`}>
+  <h4 class="font-bold text-[var(--white)]">{t.contact.title}</h4>
+
+  <p class="text-[var(--white)]">
+    <a href={`tel:${t.contact.info.phone}`} class="hover:text-[var(--focused)] transition-colors">
+      {t.contact.info.phone}
+    </a>
+  </p>
+
+  <p class="text-[var(--white)]">
+    <a href={`mailto:${t.contact.info.email}`} class="hover:text-[var(--focused)] transition-colors">
+      {t.contact.info.email}
+    </a>
+  </p>
+
+  <div class="flex gap-3 mt-2">
+    <Button as="link" href="https://wa.me/380979348090" target="_blank" variant="icon" size="sm">
+      <WhatsApp size={24} />
+    </Button>
+    <Button as="link" href="http://t.me/anton_kulchytskyi" target="_blank" variant="icon" size="sm">
+      <Telegram size={24} />
+    </Button>
+    <Button as="link" href="https://www.instagram.com/koderi.web/" target="_blank" variant="icon" size="sm">
+      <Instagram size={24} />
+    </Button>
+  </div>
+</div>
