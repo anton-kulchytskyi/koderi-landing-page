@@ -1,0 +1,28 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Button from '@/components/common/Button.astro';
+import { getTranslations } from '@/lib/getTranslations';
+import type { Locale } from '@/lib/getTranslations';
+
+// Try to detect locale from the requested URL, default to 'en'
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const locale = (['en', 'uk'].includes(segments[0]) ? segments[0] : 'en') as Locale;
+const t = getTranslations(locale);
+---
+
+<Layout locale={locale}>
+  <div class="mt-48 mb-20 w-full px-4 lg:px-12 2xl:px-28 flex flex-col items-center text-center space-y-4">
+    <img
+      src="/android-chrome-512x512.png"
+      alt="Koderi Logo"
+      width="300"
+      height="300"
+      class="mb-8"
+    />
+    <h1>404</h1>
+    <h4>{t.notFound.title}</h4>
+    <Button as="link" href={`/${locale}`}>
+      {t.notFound.cta}
+    </Button>
+  </div>
+</Layout>

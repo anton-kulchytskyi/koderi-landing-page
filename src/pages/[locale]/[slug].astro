@@ -1,0 +1,90 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { projects } from '@/data/projects';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import FormSection from '@/components/sections/FormSection.astro';
+import type { Locale } from '@/lib/getTranslations';
+
+export function getStaticPaths() {
+  const locales = ['en', 'uk'] as const;
+  return projects.flatMap((project) =>
+    locales.map((locale) => ({
+      params: { locale, slug: project.slug },
+    }))
+  );
+}
+
+const { locale, slug } = Astro.params as { locale: Locale; slug: string };
+const project = projects.find((p) => p.slug === slug);
+
+if (!project) return Astro.redirect(`/${locale}`, 302);
+
+const t = project.translations[locale as 'en' | 'uk'];
+---
+
+<Layout locale={locale} title={t.title} description={t.subtitle}>
+  <div class="mt-48 w-full px-4 lg:px-12 2xl:px-28">
+
+    <Breadcrumbs projectName={t.title} locale={locale} />
+
+    <!-- Hero -->
+    <div class="flex flex-col items-center text-center py-8 lg:py-12 2xl:py-20">
+      <h1>{t.title}</h1>
+      <h4 class="text-[var(--grey-30)]">{t.subtitle}</h4>
+      <div class="relative w-full aspect-video max-w-4xl mt-8 rounded-lg overflow-hidden">
+        <img
+          src={t.img}
+          alt={t.title}
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- About -->
+    <section class="py-8 lg:py-12 2xl:py-20 space-y-4">
+      <h2>{t.about.title}</h2>
+      {t.about.content.map((p) => <p class="mb-4">{p}</p>)}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <img src={t.about.img1} alt="" width="600" height="400" class="rounded-lg w-full h-auto" />
+        <img src={t.about.img2} alt="" width="600" height="400" class="rounded-lg w-full h-auto" />
+      </div>
+    </section>
+
+    <!-- Challenge -->
+    <section class="py-8 lg:py-12 2xl:py-20 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h2>{t.challenge.title}</h2>
+          {t.challenge.content.map((p) => <p class="mb-4">{p}</p>)}
+        </div>
+        <img src={t.challenge.img} alt="" width="600" height="400" class="rounded-lg w-full h-auto" />
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="py-8 lg:py-12 2xl:py-20 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <img src={t.solution.img} alt="" width="600" height="400" class="rounded-lg w-full h-auto" />
+        <div>
+          <h2>{t.solution.title}</h2>
+          {t.solution.content.map((p) => <p class="mb-4">{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Optimized -->
+    <section class="py-8 lg:py-12 2xl:py-20 space-y-4">
+      <h2>{t.optimized.title}</h2>
+      <div class="relative w-full aspect-video max-w-5xl mt-8 mx-auto rounded-lg overflow-hidden">
+        <img
+          src={t.optimized.img}
+          alt={t.optimized.title}
+          class="absolute inset-0 w-full h-full object-contain"
+        />
+      </div>
+    </section>
+
+    <FormSection locale={locale} />
+
+  </div>
+</Layout>

@@ -1,0 +1,34 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import ServicesSection from '@/components/sections/ServicesSection.astro';
+import ImgSection from '@/components/sections/ImgSection.astro';
+import WorkProcess from '@/components/sections/WorkProcess.astro';
+import PortfolioSection from '@/components/sections/PortfolioSection.astro';
+import TechnologiesSection from '@/components/sections/TechnologiesSection.astro';
+import ReviewsSection from '@/components/sections/ReviewsSection.astro';
+import AboutSection from '@/components/sections/AboutSection.astro';
+import FormSection from '@/components/sections/FormSection.astro';
+import type { Locale } from '@/lib/getTranslations';
+
+export function getStaticPaths() {
+  return [
+    { params: { locale: 'en' } },
+    { params: { locale: 'uk' } },
+  ];
+}
+
+const { locale } = Astro.params as { locale: Locale };
+---
+
+<Layout locale={locale}>
+  <HeroSection locale={locale} />
+  <ServicesSection locale={locale} />
+  <ImgSection />
+  <WorkProcess locale={locale} />
+  <PortfolioSection locale={locale} />
+  <TechnologiesSection locale={locale} />
+  <ReviewsSection locale={locale} />
+  <AboutSection locale={locale} />
+  <FormSection locale={locale} />
+</Layout>
