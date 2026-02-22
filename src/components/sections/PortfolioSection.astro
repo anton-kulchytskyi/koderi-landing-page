@@ -1,0 +1,121 @@
+---
+import { getTranslations } from '@/lib/getTranslations';
+import type { Locale } from '@/lib/getTranslations';
+import { portfolioSlidesData as slides } from '@/data/portfolioSlidesData';
+import Button from '@/components/common/Button.astro';
+import UpArrow from '@/components/icons/ui/UpArrow.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section id="portfolio" class="py-8 lg:py-12 2xl:py-20 bg-[var(--grey-100)]">
+  <div class="relative px-4 lg:px-12 2xl:px-28">
+
+    <!-- Header + nav buttons -->
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-[var(--white)]">{t.portfolio.title}</h2>
+      <div class="flex space-x-2">
+        <Button id="portfolio-prev" variant="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12" fill="none">
+            <mask id="pm" fill="#fff"><path d="M13 5H3l3.293-3.293L4.879.293.586 4.586a2 2 0 0 0 0 2.828l4.293 4.293 1.414-1.414L3 7h10V5Z"/></mask>
+            <path fill="#fff" d="M13 5H3l3.293-3.293L4.879.293.586 4.586a2 2 0 0 0 0 2.828l4.293 4.293 1.414-1.414L3 7h10V5Z"/>
+            <path fill="#fff" d="M13 5h21.333v-21.333H13V5ZM3 5l-15.085-15.085-36.418 36.418H3V5Zm3.293-3.293 15.085 15.085L36.463 1.707 21.378-13.378 6.293 1.707ZM4.879.293l15.085-15.085L4.879-29.877l-15.085 15.085L4.879.293ZM.586 4.586-14.5-10.499l-.002.002L.586 4.586ZM0 6h21.334H0Zm.586 1.414-15.087 15.083.002.002L.586 7.414Zm4.293 4.293-15.085 15.085L4.879 41.877l15.085-15.085L4.879 11.707Zm1.414-1.414 15.085 15.085 15.085-15.085L21.378-4.792 6.293 10.293ZM3 7v-21.333h-51.503l36.418 36.418L3 7Zm10 0v21.333h21.333V7H13Zm0-2v-21.333H3v42.666h10V5ZM3 5l15.085 15.085 3.293-3.293L6.293 1.707-8.792-13.378l-3.293 3.293L3 5Zm3.293-3.293 15.085-15.085-1.414-1.414L4.879.293l-15.085 15.085 1.414 1.414L6.293 1.707ZM4.879.293l-15.085-15.085-4.293 4.293L.586 4.586 15.67 19.671l4.293-4.293L4.879.293ZM.586 4.586l-15.087-15.083A23.333 23.333 0 0 0-21.333 6h42.667a19.333 19.333 0 0 1-5.661 13.669L.586 4.586ZM0 6h-21.333a23.333 23.333 0 0 0 6.832 16.497L.586 7.414 15.673-7.669A19.333 19.333 0 0 1 21.333 6H0Zm.586 1.414L-14.5 22.499l4.293 4.293L4.879 11.707 19.964-3.378 15.67-7.671.586 7.414Zm4.293 4.293 15.085 15.085 1.414-1.414L6.293 10.293-8.792-4.792l-1.414 1.414L4.879 11.707Zm1.414-1.414L21.378-4.792l-3.293-3.293L3 7l-15.085 15.085 3.293 3.293L6.293 10.293ZM3 7v21.333h10v-42.666H3V7Zm10 0h21.333V5H-8.334v2H13Z" mask="url(#pm)"/>
+          </svg>
+        </Button>
+        <Button id="portfolio-next" variant="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12" fill="none">
+            <mask id="nm" fill="#fff"><path d="M12.4141 4.58597L8.12112.292969 6.70712 1.70697 10.0001 4.99997H.00012207V6.99997H10.0001L6.70712 10.293 8.12112 11.707l4.302-4.293C12.7891 7.03891 12.9997 6.5303 12.9997 5.99997c0-.53033-.2106-1.039-.5856-1.41403Z"/></mask>
+            <path d="M12.4141 4.58597L8.12112.292969 6.70712 1.70697 10.0001 4.99997H.00012207V6.99997H10.0001L6.70712 10.293 8.12112 11.707l4.302-4.293C12.7891 7.03891 12.9997 6.5303 12.9997 5.99997c0-.53033-.2106-1.039-.5856-1.41403Z" fill="#fff"/>
+          </svg>
+        </Button>
+      </div>
+    </div>
+
+    <!-- Slider viewport -->
+    <div class="overflow-hidden" id="portfolio-viewport">
+      <div class="flex" id="portfolio-track">
+        {slides.map((slide, i) => {
+          const isCta = i === slides.length - 1;
+          const href = isCta ? `/${locale}${slide.slug}` : `/${locale}${slide.slug}`;
+          return (
+            <div class="portfolio-slide min-w-full flex-[0_0_100%] md:min-w-1/2 md:flex-[0_0_50%] 2xl:min-w-1/3 2xl:flex-[0_0_33.333%] px-2">
+              <a
+                href={href}
+                class="block rounded-2xl overflow-hidden relative w-full h-[350px] lg:h-[540px]"
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.title[locale]}
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+
+                {isCta ? (
+                  <!-- CTA slide: centred overlay -->
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-black/40">
+                    <h4 class="text-white mb-4">{slide.title[locale]}</h4>
+                    <p class="text-white mb-4">{slide.subtitle[locale]}</p>
+                    <span class="bg-[var(--secondary)] text-white px-6 py-3 rounded-xl shadow-lg hover:opacity-90 transition font-medium">
+                      {slide.cta?.[locale]}
+                    </span>
+                  </div>
+                ) : (
+                  <!-- Regular slide: bottom overlay -->
+                  <div
+                    class="absolute bottom-0 left-0 right-0 p-4 rounded-b-2xl flex items-center"
+                    style="background-color: rgba(42, 42, 45, 0.5);"
+                  >
+                    <div class="flex flex-col">
+                      <h3 class="text-white">{slide.title[locale]}</h3>
+                      <h4 class="text-[var(--grey-30)]">{slide.subtitle[locale]}</h4>
+                    </div>
+                    <div class="ml-auto">
+                      <Button variant="icon" class="pointer-events-none">
+                        <UpArrow />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </a>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  const track = document.getElementById('portfolio-track')!;
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('.portfolio-slide'));
+  const prevBtn = document.getElementById('portfolio-prev')!;
+  const nextBtn = document.getElementById('portfolio-next')!;
+  const total = slides.length;
+  let current = 0;
+
+  function slideTo(index: number) {
+    if (index < 0) index = total - 1;
+    if (index >= total) index = 0;
+    current = index;
+    gsap.to(track, {
+      x: -slides[current].offsetLeft,
+      duration: 0.45,
+      ease: 'power2.out',
+    });
+  }
+
+  prevBtn.addEventListener('click', () => slideTo(current - 1));
+  nextBtn.addEventListener('click', () => slideTo(current + 1));
+
+  // Recalculate on resize without animation
+  window.addEventListener('resize', () => {
+    gsap.set(track, { x: -slides[current].offsetLeft });
+  });
+</script>
