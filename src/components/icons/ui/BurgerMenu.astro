@@ -1,0 +1,22 @@
+---
+interface Props {
+  size?: number;
+  width?: number;
+  height?: number;
+  fill?: string;
+  class?: string;
+}
+
+const { size = 24, width, height, fill = '#fff', class: className = '' } = Astro.props;
+const w = width || size;
+const h = height || size;
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" width={w} height={h} fill="none" class={className}>
+  <g fill={fill}>
+    <path d="M24 4H0v2h24V4Z" />
+    <path d="M24 9H0v2h24V9Z" />
+    <path d="M24 14H0v2h24v-2Z" />
+    <path d="M24 19H0v2h24v-2Z" />
+  </g>
+</svg>
