@@ -1,0 +1,135 @@
+---
+import { getTranslations } from '@/lib/getTranslations';
+import type { Locale } from '@/lib/getTranslations';
+import StatusModal from '@/components/common/StatusModal.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const inputClass = 'w-full px-4 py-3 border border-[var(--grey-30)] rounded-lg focus:ring-2 focus:ring-[var(--primary-start)] focus:border-transparent outline-none transition-all';
+---
+
+<section id="contact" class="py-8 lg:py-12 2xl:py-20">
+  <div class="w-full px-4 lg:px-12 2xl:px-28">
+    <div class="flex flex-col lg:flex-row gap-48">
+
+      <!-- Left: titles -->
+      <div class="lg:w-1/2 space-y-8">
+        <h2>{t.form.title}</h2>
+        <h6>{t.form.desc1}</h6>
+        <h6>{t.form.desc2}</h6>
+        <h6>{t.form.desc3}</h6>
+      </div>
+
+      <!-- Right: form -->
+      <div class="lg:w-1/2">
+        <h4 class="mb-6">{t.form.subtitle}</h4>
+
+        <form id="contact-form" class="space-y-6" novalidate>
+
+          <!-- Honeypot (anti-spam) -->
+          <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <div>
+            <label for="name" class="block mb-2">{t.form.name}</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder={t.form.namePlaceholder}
+              class={inputClass}
+              required
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block mb-2">{t.form.email}</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder={t.form.emailPlaceholder}
+              class={inputClass}
+              required
+            />
+          </div>
+
+          <div>
+            <textarea
+              id="message"
+              name="message"
+              placeholder={t.form.messagePlaceholder}
+              rows={4}
+              class={`${inputClass} resize-vertical`}
+              required
+            ></textarea>
+          </div>
+
+          <div class="text-right">
+            <button
+              type="submit"
+              id="contact-submit"
+              data-idle={t.form.submit}
+              data-sending={t.form.sending}
+              class="bg-[linear-gradient(135deg,#7F00FF_0.84%,#24C0F4_100%)] rounded-lg shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] h-12 px-4 py-2 inline-flex justify-center items-center gap-2 hover:bg-[linear-gradient(101deg,#7F00FF_39.24%,#24C0F4_63.71%)] hover:shadow-[0px_6px_8px_0px_rgba(0,0,0,0.40)] transition-all duration-300 cursor-pointer text-white font-medium w-full lg:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {t.form.submit}
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<StatusModal locale={locale} />
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Collect form data
+    const data = {
+      name: (form.elements.namedItem('name') as HTMLInputElement).value.trim(),
+      email: (form.elements.namedItem('email') as HTMLInputElement).value.trim(),
+      message: (form.elements.namedItem('message') as HTMLTextAreaElement).value.trim(),
+      website: (form.elements.namedItem('website') as HTMLInputElement).value, // honeypot
+    };
+
+    // Basic client-side validation
+    if (!data.name || !data.email || !data.message) return;
+
+    // Sending state
+    submitBtn.disabled = true;
+    submitBtn.textContent = submitBtn.dataset.sending ?? '...';
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (res.ok) {
+        form.reset();
+        (window as any).openStatusModal('success');
+      } else {
+        (window as any).openStatusModal('error');
+      }
+    } catch {
+      (window as any).openStatusModal('error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitBtn.dataset.idle ?? 'Submit';
+    }
+  });
+</script>
