@@ -1,0 +1,65 @@
+---
+import { getTranslations } from '@/lib/getTranslations';
+import type { Locale } from '@/lib/getTranslations';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const serviceIcons = [
+  '/services/design-icon.svg',
+  '/services/landing-icon.svg',
+  '/services/web-icon.svg',
+  '/services/ai-icon.svg',
+];
+---
+
+<section id="services" class="py-8 lg:py-12 2xl:py-20">
+  <div class="w-full px-4 lg:px-12 2xl:px-28">
+
+    <h2 class="mb-6 lg:mb-8">{t.services.title}</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {t.services.items.map((service, index) => (
+        <div class="relative rounded-2xl p-4 lg:p-6 bg-white">
+
+          <!-- Corner decorations -->
+          <img
+            src="/services/upper-corner.png"
+            alt=""
+            aria-hidden="true"
+            width="96"
+            height="96"
+            class="absolute top-0 right-0 w-24 h-24 pointer-events-none select-none"
+          />
+          <img
+            src="/services/bottom-corner.png"
+            alt=""
+            aria-hidden="true"
+            width="96"
+            height="96"
+            class="absolute bottom-0 left-0 w-24 h-24 pointer-events-none select-none"
+          />
+
+          <!-- Icon -->
+          <div class="w-12 h-12 mb-4 lg:mb-6 flex items-center justify-center">
+            <img
+              src={serviceIcons[index]}
+              alt={service.title}
+              width="48"
+              height="48"
+              class="object-contain"
+            />
+          </div>
+
+          <h4 class="pb-2 lg:pb-4">{service.title}</h4>
+          <p class="text-[var(--grey-100)] text-sm leading-relaxed">{service.description}</p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
