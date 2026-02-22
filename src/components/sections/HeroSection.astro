@@ -1,0 +1,134 @@
+---
+import { getTranslations } from '@/lib/getTranslations';
+import type { Locale } from '@/lib/getTranslations';
+import Button from '@/components/common/Button.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section class="relative min-h-screen overflow-hidden">
+
+  <!-- Static background image -->
+  <div
+    class="absolute inset-0 -z-10 bg-cover bg-center"
+    style="background-image: url('/hero/hero-bg.webp');"
+  ></div>
+
+  <!-- Animated gradient overlay (AnimatedBackground) -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div
+      id="hero-gradient"
+      class="absolute inset-0 opacity-30"
+      style="
+        background-image:
+          radial-gradient(circle at top left, #24C0F4 0%, transparent 60%),
+          radial-gradient(circle at bottom right, #7F00FF 0%, transparent 60%);
+        background-size: 200% 200%;
+        background-position: 0% 0%;
+      "
+    ></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-20 w-full px-4 lg:px-12 2xl:px-28 pt-24">
+    <div class="grid lg:grid-cols-[55%_45%] gap-24 place-items-center min-h-[80vh]">
+
+      <!-- Left: text + CTA -->
+      <div class="space-y-8">
+        <h1 id="hero-title" class="text-[var(--white)]">
+          {t.hero.title.part1}{' '}
+          <span class="text-[var(--secondary)]">{t.hero.title.highlight}</span>{' '}
+          {t.hero.title.part2}
+        </h1>
+
+        <p id="hero-subtitle" class="text-xl leading-relaxed text-[var(--white)]">
+          {t.hero.subtitle}
+        </p>
+
+        <div id="hero-cta">
+          <Button as="link" href={`/${locale}#contact`} class="w-full lg:w-auto">
+            {t.hero.cta}
+          </Button>
+        </div>
+      </div>
+
+      <!-- Right: floating laptop -->
+      <div id="hero-laptop" class="flex justify-center">
+        <img
+          src="/hero/hero-img.webp"
+          alt="Hero Image"
+          width="500"
+          height="300"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { SplitText } from 'gsap/SplitText';
+
+  gsap.registerPlugin(SplitText);
+
+  // Animated gradient background
+  gsap.to('#hero-gradient', {
+    backgroundPosition: '200% 200%',
+    duration: 20,
+    ease: 'linear',
+    repeat: -1,
+    yoyo: true,
+  });
+
+  // H1 SplitText: words fly in from below
+  const split = SplitText.create('#hero-title', { type: 'words' });
+  gsap.from(split.words, {
+    opacity: 0,
+    y: 100,
+    ease: 'back.out(1.7)',
+    duration: 1,
+    stagger: 0.1,
+    delay: 0.3,
+  });
+
+  // Subtitle entrance
+  gsap.from('#hero-subtitle', {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    delay: 0.7,
+    ease: 'power2.out',
+  });
+
+  // CTA entrance
+  gsap.from('#hero-cta', {
+    opacity: 0,
+    y: 20,
+    duration: 0.6,
+    delay: 1.0,
+    ease: 'power2.out',
+  });
+
+  // Laptop: entrance → infinite float
+  gsap.timeline()
+    .from('#hero-laptop', {
+      opacity: 0,
+      x: 50,
+      duration: 0.8,
+      delay: 0.4,
+      ease: 'power2.out',
+    })
+    .to('#hero-laptop', {
+      y: -10,
+      duration: 2,
+      ease: 'sine.inOut',
+      repeat: -1,
+      yoyo: true,
+    });
+</script>
