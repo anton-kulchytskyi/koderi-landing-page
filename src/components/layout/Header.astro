@@ -81,7 +81,8 @@ const homeHref = `/${locale}`;
   const closeIcon = document.getElementById('close-icon')!;
 
   const homeHref = header.dataset.home!;
-  const isHome = window.location.pathname === homeHref;
+  // Normalize trailing slash before comparing
+  const isHome = window.location.pathname.replace(/\/$/, '') === homeHref.replace(/\/$/, '');
   let menuOpen = false;
 
   // Set initial mobile menu position off-screen

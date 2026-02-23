@@ -45,16 +45,24 @@ const t = getTranslations(locale);
 
   gsap.registerPlugin(ScrollTrigger);
 
-  gsap.from('[data-tech-item]', {
-    opacity: 0,
-    y: 20,
-    duration: 0.5,
-    ease: 'power2.out',
-    stagger: 0.08,
-    scrollTrigger: {
-      trigger: '#technologies-grid',
-      start: 'top 85%',
-      toggleActions: 'play none none none',
+  // Use onEnter so elements stay visible until trigger fires.
+  // gsap.from() sets opacity:0 immediately on all items — bad if trigger is slow.
+  ScrollTrigger.create({
+    trigger: '#technologies-grid',
+    start: 'top 85%',
+    onEnter: () => {
+      gsap.fromTo(
+        '[data-tech-item]',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08 }
+      );
+    },
+    onEnterBack: () => {
+      gsap.fromTo(
+        '[data-tech-item]',
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08 }
+      );
     },
   });
 </script>
